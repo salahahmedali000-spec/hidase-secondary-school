@@ -5,11 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Teachers and Staff | Hidase Secondary School</title>
-    <meta name="description" content="Learn about the teachers and staff team supporting education at Hidase Secondary School.">
+    <title>Teachers &amp; Staff | Hidase Secondary School</title>
+    <meta name="description" content="Learn about the teachers and staff team supporting education at Hidase Secondary School in Addis Ababa.">
     <meta name="theme-color" content="#142B50">
 
+    <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
     <link rel="stylesheet" href="css/style.css">
+    <script>document.documentElement.classList.add("js");</script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -17,77 +21,116 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Header -->
-    <header>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html" aria-label="Hidase Secondary School — Home">
+                <img src="images/logo-square.png" alt="" width="64" height="64">
+                <span class="logo-text">
+                    <span class="logo-name">HIDASE</span>
+                    <span class="logo-sub">Secondary School</span>
+                </span>
+            </a>
 
-        <div class="logo">
-            <img src="images/logo.png" alt="Hidase Secondary School Logo">
+            <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav id="primary-navigation" aria-label="Primary navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="teachers.html" class="active" aria-current="page">Teachers</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
         </div>
-
-        <nav aria-label="Primary navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="academics.html">Academics</a></li>
-                <li><a href="teachers.html">Teachers</a></li>
-                <li><a href="news.html">News</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-
     </header>
 
-    <!-- Teachers Hero -->
-    <section class="teachers-hero">
+    <main id="main-content">
+        <!-- Teachers Hero -->
+        <section class="teachers-hero">
+            <h1>Our Teachers &amp; Staff</h1>
+            <p>Meet the people who support learning and education at Hidase Secondary School.</p>
+        </section>
 
-        <h1>Our Teachers & Staff</h1>
-
-        <p>
-            Meet the people who support learning
-            and education at Hidase School.
-        </p>
-
-    </section>
-
-    <!-- Teachers Content -->
-    <main class="teachers-container" id="main-content">
-
-        <h2>Our School Team</h2>
-
-        <p class="teachers-intro">
-            Our teachers and staff play an important role
-            in supporting students throughout their
-            educational journey.
-        </p>
-
-        <div class="teacher-card">
-
-            <div class="teacher-placeholder">
-                HS
+        <!-- Teachers Content -->
+        <section class="teachers-container">
+            <div class="section-heading">
+                <span class="eyebrow">Our Team</span>
+                <h2>Our School Team</h2>
+                <p class="teachers-intro">
+                    Our teachers and staff play an important role in supporting students
+                    throughout their educational journey.
+                </p>
             </div>
 
-            <h3>School Administration</h3>
+            <div class="teachers-grid">
+                <article class="teacher-card">
+                    <div class="teacher-placeholder" aria-hidden="true">HS</div>
+                    <h3>School Administration</h3>
+                    <p>Supporting school activities, educational programs and management.</p>
+                </article>
 
-            <p>
-                Supporting school activities,
-                educational programs and management.
+                <article class="teacher-card">
+                    <div class="teacher-placeholder" aria-hidden="true">ES</div>
+                    <h3>Elementary Teachers</h3>
+                    <p>Guiding students from Grade 1 to Grade 8 through their foundational years.</p>
+                </article>
+
+                <article class="teacher-card">
+                    <div class="teacher-placeholder" aria-hidden="true">HS</div>
+                    <h3>High School Teachers</h3>
+                    <p>Preparing Grade 9 to Grade 12 students for higher education and beyond.</p>
+                </article>
+            </div>
+
+            <p class="placeholder-notice">
+                <strong>Placeholder content:</strong> Individual teacher names, photos and profiles
+                are not published. This section requires official school approval.
             </p>
-
-        </div>
-
-        <p class="placeholder-notice"><strong>Placeholder content:</strong> Individual teacher names and profiles are not published. This section requires official school approval.</p>
-
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-square.png" alt="Hidase Secondary School logo" width="76" height="76">
+                <p class="footer-motto">Learn &bull; Grow &bull; Excel</p>
+                <p>Hidase Secondary School provides education from Grade 1 to Grade 12 in Kara Kore, Kolfe Keranio Woreda 02, Addis Ababa, Ethiopia.</p>
+            </div>
 
-        <p>
-            &copy; 2026 Hidase School.
-            All Rights Reserved.
-        </p>
-        <p>Unofficial student demonstration project. Not yet approved or affiliated with the school administration.</p>
+            <div>
+                <h2>Explore</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="teachers.html">Teachers</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
 
+            <div>
+                <h2>Contact</h2>
+                <ul class="footer-contact">
+                    <li>Kara Kore, Kolfe Keranio Woreda 02,<br>Addis Ababa, Ethiopia</li>
+                    <li><span class="placeholder-tag">Phone</span> To be added</li>
+                    <li><span class="placeholder-tag">Email</span> To be added</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Hidase Secondary School. All rights reserved.</p>
+            <p class="footer-disclaimer">Unofficial student demonstration project. Not yet approved by or affiliated with the school administration.</p>
+        </div>
     </footer>
-
 </body>
+
 </html>

@@ -5,31 +5,25 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function setupMobileNavigation() {
-    const header = document.querySelector("header");
-    const navigation = document.querySelector("header nav");
+    const header = document.querySelector(".site-header");
+    const navigation = document.querySelector(".site-header nav");
+    const menuButton = document.querySelector(".menu-toggle");
 
-    if (!header || !navigation) {
+    if (!header || !navigation || !menuButton) {
         return;
     }
 
-    navigation.id = navigation.id || "primary-navigation";
-
-    let menuButton = document.querySelector(".menu-toggle");
-
-    if (!menuButton) {
-        menuButton = document.createElement("button");
-        menuButton.className = "menu-toggle";
-        header.insertBefore(menuButton, navigation);
+    if (!navigation.id) {
+        navigation.id = "primary-navigation";
     }
 
-    menuButton.type = "button";
     menuButton.setAttribute("aria-controls", navigation.id);
     menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
 
     function updateMenuButton(isOpen) {
         menuButton.setAttribute("aria-expanded", String(isOpen));
         menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-        menuButton.innerHTML = isOpen ? "&times;" : "&#9776;";
     }
 
     function closeMenu() {
@@ -42,8 +36,7 @@ function setupMobileNavigation() {
         updateMenuButton(isOpen);
     });
 
-    const navigationLinks = navigation.querySelectorAll("a");
-    navigationLinks.forEach((link) => {
+    navigation.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", closeMenu);
     });
 
@@ -65,15 +58,23 @@ function setupMobileNavigation() {
             closeMenu();
         }
     });
-
-    updateMenuButton(false);
 }
 
 function setActiveNavigationLink() {
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    let currentPage = window.location.pathname.split("/").pop();
 
-    document.querySelectorAll("nav a").forEach((link) => {
-        const linkPage = link.getAttribute("href");
+    if (!currentPage || !currentPage.includes(".")) {
+        currentPage = "index.html";
+    }
+
+    document.querySelectorAll(".site-header nav a").forEach((link) => {
+        const href = link.getAttribute("href");
+
+        if (!href) {
+            return;
+        }
+
+        const linkPage = href.split("/").pop().split("#")[0];
 
         if (linkPage === currentPage) {
             link.classList.add("active");
@@ -84,15 +85,18 @@ function setActiveNavigationLink() {
 
 function setupRevealAnimations() {
     const revealTargets = document.querySelectorAll(
-        ".welcome, .home-highlights, .about-content, .academic-card, " +
-        ".teacher-card, .news-card, .contact-item"
+        ".welcome, .home-highlights, .highlight-card, .about-item, .about-content, " +
+        ".academic-card, .teacher-card, .news-card, .contact-item, .section-heading"
     );
 
     if (revealTargets.length === 0) {
         return;
     }
 
-    if (!("IntersectionObserver" in window)) {
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
         revealTargets.forEach((element) => {
             element.classList.add("visible");
         });
